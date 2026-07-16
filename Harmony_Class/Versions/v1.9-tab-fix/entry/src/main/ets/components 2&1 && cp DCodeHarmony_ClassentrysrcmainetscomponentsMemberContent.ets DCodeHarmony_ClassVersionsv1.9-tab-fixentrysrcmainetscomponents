@@ -1,0 +1,52 @@
+import { FamilyMember } from '../models/FamilyMember'
+
+@Component
+export struct EntryContent {
+  @Link sel: number
+  @Prop members: FamilyMember[] = []
+  onSelectMember?: (id: number) => void
+  onNavRecord?: (memberId: number, type: string) => void
+
+  @Builder typeBtn(label: string, type: string) {
+    Button(label).fontSize(16).fontColor(Color.White).backgroundColor('#007AFF').borderRadius(12).height(60).layoutWeight(1)
+      .onClick(() => { if (this.onNavRecord) this.onNavRecord(this.sel, type) })
+  }
+
+  build() {
+    Column() {
+      Row() {
+        Text('数据录入').fontSize(26).fontWeight(FontWeight.Bold)
+        Blank()
+      }
+      .width('100%').height(92)
+      .padding({ left: 20, right: 20, top: 40, bottom: 12 })
+      .backgroundColor('rgba(242,242,242,0.85)')
+      .backgroundBlurStyle(BlurStyle.Regular)
+      .borderWidth({ bottom: 0.5 })
+      .borderColor('#E0E0E0')
+
+      Scroll() {
+        Column() {
+          if (this.members.length > 0) {
+            Row({ space: 10 }) {
+              ForEach(this.members, (m: FamilyMember) => {
+                Text(m.name).fontSize(14).fontWeight(this.sel === m.memberId ? FontWeight.Medium : FontWeight.Normal)
+                  .fontColor(this.sel === m.memberId ? Color.White : '#333333')
+                  .padding({ left: 16, right: 16, top: 8, bottom: 8 }).borderRadius(20)
+                  .backgroundColor(this.sel === m.memberId ? '#007AFF' : '#E8E8E8')
+                  .onClick(() => { this.sel = m.memberId; if (this.onSelectMember) this.onSelectMember(m.memberId) })
+              }, (m: FamilyMember) => String(m.memberId))
+            }.margin({ bottom: 24 })
+            Row({ space: 12 }) {
+              this.typeBtn('血压', 'blood_pressure')
+              this.typeBtn('血糖', 'blood_sugar')
+              this.typeBtn('体脂', 'body_fat')
+            }
+          } else { Text('请先添加家庭成员').fontSize(14).fontColor('#FF3B30').margin({ top: 40 }) }
+        }.padding({ left: 16, right: 16 })
+      }
+      .layoutWeight(1)
+    }
+    .width('100%').height('100%').backgroundColor('#F5F5F5')
+  }
+}

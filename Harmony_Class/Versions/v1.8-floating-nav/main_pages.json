@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/LoginPage",
+    "pages/HomePage",
+    "pages/RecordPage",
+    "pages/DataDetailPage",
+    "pages/ProfilePage"
+  ]
+}

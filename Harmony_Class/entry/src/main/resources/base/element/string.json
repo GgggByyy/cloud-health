@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "家庭健康管家元服务 - 智能家庭健康管理"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "家庭健康管家主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "家庭健康管家"
+    },
+    {
+      "name": "internet_permission_reason",
+      "value": "用于与后端服务器通信，获取健康数据和用户信息"
+    },
+    {
+      "name": "vibrate_permission_reason",
+      "value": "用于在切换页面时提供触感反馈"
+    }
+  ]
+}

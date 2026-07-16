@@ -1,0 +1,104 @@
+{
+  "project": "家庭健康管家元服务",
+  "bundleName": "com.healthfamily.manager",
+  "description": "版本备份索引 —— 记录每次多文件修改前的完整状态快照",
+  "createdAt": "2025-07-13T00:00:00",
+  "versions": [
+    {
+      "id": "v1.0-initial",
+      "date": "2025-07-13",
+      "time": "项目初始化",
+      "description": "DevEco Studio 创建的空项目模板。API 23 (compatibleSdkVersion 6.1.0)，targetSdkVersion 6.1.1(24)。默认 Hello World 页面。",
+      "files": [
+        "AppScope/app.json5",
+        "build-profile.json5",
+        "entry/src/main/module.json5",
+        "entry/src/main/ets/entryability/EntryAbility.ets",
+        "entry/src/main/ets/entrybackupability/EntryBackupAbility.ets",
+        "entry/src/main/ets/pages/Index.ets",
+        "entry/src/main/resources/base/profile/main_pages.json",
+        "entry/src/main/resources/base/element/color.json",
+        "entry/src/main/resources/base/element/string.json",
+        "entry/src/main/resources/base/element/float.json",
+        "entry/build-profile.json5",
+        "entry/oh-package.json5",
+        "entry/hvigorfile.ts",
+        "hvigorfile.ts",
+        "hvigor/hvigor-config.json5",
+        "oh-package.json5",
+        "local.properties",
+        "code-linter.json5",
+        ".gitignore"
+      ],
+      "newFiles": [],
+      "modifiedFiles": [],
+      "backupPath": "Versions/v1.0-initial/",
+      "status": "baseline",
+      "notes": "项目初始基线。首次备份同时创建了 DEVELOPMENT_PLAN.md 和 PROJECT_STRUCTURE.md"
+    },
+    {
+      "id": "v1.1-stage0-init",
+      "date": "2025-07-13",
+      "time": "阶段0完成",
+      "description": "阶段0：项目初始化完成。修改4个配置文件（bundleName/label/主题色/路由），新建10个源文件（5模型+3工具+2服务）。备份了修改前的 v1.0 状态。",
+      "files": [
+        "AppScope/app.json5",
+        "AppScope/resources/base/element/string.json",
+        "build-profile.json5",
+        "entry/src/main/module.json5",
+        "entry/src/main/ets/entryability/EntryAbility.ets",
+        "entry/src/main/ets/pages/Index.ets",
+        "entry/src/main/resources/base/profile/main_pages.json",
+        "entry/src/main/resources/base/element/color.json",
+        "entry/src/main/resources/base/element/string.json"
+      ],
+      "newFiles": [
+        "entry/src/main/ets/models/User.ets",
+        "entry/src/main/ets/models/FamilyMember.ets",
+        "entry/src/main/ets/models/HealthRecord.ets",
+        "entry/src/main/ets/models/AlertRecord.ets",
+        "entry/src/main/ets/models/ApiResponse.ets",
+        "entry/src/main/ets/common/Constants.ets",
+        "entry/src/main/ets/common/ValidatorUtils.ets",
+        "entry/src/main/ets/common/DateUtils.ets",
+        "entry/src/main/ets/services/HttpService.ets",
+        "entry/src/main/ets/services/ApiService.ets"
+      ],
+      "modifiedFiles": [
+        "AppScope/app.json5 (bundleName -> com.healthfamily.manager)",
+        "AppScope/resources/base/element/string.json (app_name -> 家庭健康管家)",
+        "entry/src/main/resources/base/element/string.json (文案汉化)",
+        "entry/src/main/resources/base/element/color.json (添加9个主题色)",
+        "entry/src/main/resources/base/profile/main_pages.json (注册8个页面路由)"
+      ],
+      "backupPath": "Versions/v1.1-stage0-init/",
+      "status": "completed",
+      "notes": "阶段0全部完成。下一阶段：阶段1用户认证（第3-4天）—— 创建 LoginPage、修改 Index 为启动判断页、连接后端登录注册接口。"
+    },
+    {
+      "id": "v2.0-visual-refactor",
+      "date": "2025-07-09",
+      "time": "全面重构",
+      "description": "基于HDS设计规范全面重构：首页Swiper+Gauge+DataPanel+Progress可视化、家人页增删管理、录入DatePicker/TimePicker、设置Toggle+关于、底部页签自定义Builder",
+      "files": [
+        "entry/src/main/ets/pages/HomePage.ets",
+        "entry/src/main/ets/pages/RecordPage.ets",
+        "entry/src/main/ets/components/DashboardContent.ets",
+        "entry/src/main/ets/components/EntryContent.ets",
+        "entry/src/main/ets/components/MemberContent.ets",
+        "entry/src/main/ets/components/AlertContent.ets",
+        "entry/src/main/ets/components/SettingsContent.ets"
+      ],
+      "newFiles": [
+        "entry/src/main/ets/components/DashboardContent.ets",
+        "entry/src/main/ets/components/EntryContent.ets",
+        "entry/src/main/ets/components/MemberContent.ets",
+        "entry/src/main/ets/components/AlertContent.ets",
+        "entry/src/main/ets/components/SettingsContent.ets"
+      ],
+      "backupPath": "Versions/v1.9-tab-fix/",
+      "status": "completed",
+      "notes": "参考HDS 5栏悬浮底部页签规范完成全面重构。前备份在 v1.9-tab-fix"
+    }
+  ]
+}
